@@ -25,6 +25,11 @@ class Plan implements Parsable
     private ?string $description = null;
     
     /**
+     * @var PlanEntitlements|null $entitlements The entitlements property
+    */
+    private ?PlanEntitlements $entitlements = null;
+    
+    /**
      * @var Struct|null $features A JSON object whose property values may be any JSON value.
     */
     private ?Struct $features = null;
@@ -113,6 +118,14 @@ class Plan implements Parsable
     }
 
     /**
+     * Gets the entitlements property value. The entitlements property
+     * @return PlanEntitlements|null
+    */
+    public function getEntitlements(): ?PlanEntitlements {
+        return $this->entitlements;
+    }
+
+    /**
      * Gets the features property value. A JSON object whose property values may be any JSON value.
      * @return Struct|null
     */
@@ -130,6 +143,7 @@ class Plan implements Parsable
             'active' => fn(ParseNode $n) => $o->setActive($n->getBooleanValue()),
             'currency' => fn(ParseNode $n) => $o->setCurrency($n->getStringValue()),
             'description' => fn(ParseNode $n) => $o->setDescription($n->getStringValue()),
+            'entitlements' => fn(ParseNode $n) => $o->setEntitlements($n->getObjectValue([PlanEntitlements::class, 'createFromDiscriminatorValue'])),
             'features' => fn(ParseNode $n) => $o->setFeatures($n->getObjectValue([Struct::class, 'createFromDiscriminatorValue'])),
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
             'interval' => fn(ParseNode $n) => $o->setInterval($n->getStringValue()),
@@ -232,6 +246,7 @@ class Plan implements Parsable
         $writer->writeBooleanValue('active', $this->getActive());
         $writer->writeStringValue('currency', $this->getCurrency());
         $writer->writeStringValue('description', $this->getDescription());
+        $writer->writeObjectValue('entitlements', $this->getEntitlements());
         $writer->writeObjectValue('features', $this->getFeatures());
         $writer->writeStringValue('id', $this->getId());
         $writer->writeStringValue('interval', $this->getInterval());
@@ -267,6 +282,14 @@ class Plan implements Parsable
     */
     public function setDescription(?string $value): void {
         $this->description = $value;
+    }
+
+    /**
+     * Sets the entitlements property value. The entitlements property
+     * @param PlanEntitlements|null $value Value to set for the entitlements property.
+    */
+    public function setEntitlements(?PlanEntitlements $value): void {
+        $this->entitlements = $value;
     }
 
     /**

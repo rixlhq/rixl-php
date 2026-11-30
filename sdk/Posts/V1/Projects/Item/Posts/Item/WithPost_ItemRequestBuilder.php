@@ -11,12 +11,20 @@ use Microsoft\Kiota\Abstractions\RequestInformation;
 use Rixl\Sdk\Models\Error;
 use Rixl\Sdk\Models\Google\Protobuf\EscapedEmpty;
 use Rixl\Sdk\Models\Posts\V1\GetPostResponse;
+use Rixl\Sdk\Posts\V1\Projects\Item\Posts\Item\Upload\UploadRequestBuilder;
 
 /**
  * Builds and executes requests for operations under /posts/v1/projects/{project_id}/posts/{post_id}
 */
 class WithPost_ItemRequestBuilder extends BaseRequestBuilder 
 {
+    /**
+     * The upload property
+    */
+    public function upload(): UploadRequestBuilder {
+        return new UploadRequestBuilder($this->pathParameters, $this->requestAdapter);
+    }
+    
     /**
      * Instantiates a new WithPost_ItemRequestBuilder and sets the default values.
      * @param array<string, mixed>|string $pathParametersOrRawUrl Path parameters for the request or a String representing the raw URL.

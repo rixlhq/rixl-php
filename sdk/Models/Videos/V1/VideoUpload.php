@@ -7,6 +7,9 @@ use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
+/**
+ * VideoUpload carries the upload URLs for a video and its poster. On renewal a URL is empty when that object has already been received.
+*/
 class VideoUpload implements Parsable 
 {
     /**

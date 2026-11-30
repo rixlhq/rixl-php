@@ -9,6 +9,7 @@ use Rixl\Sdk\Billing\V1\BandwidthUsage\BandwidthUsageRequestBuilder;
 use Rixl\Sdk\Billing\V1\Checkout\CheckoutRequestBuilder;
 use Rixl\Sdk\Billing\V1\Config\ConfigRequestBuilder;
 use Rixl\Sdk\Billing\V1\ContactSales\ContactSalesRequestBuilder;
+use Rixl\Sdk\Billing\V1\Entitlements\EntitlementsRequestBuilder;
 use Rixl\Sdk\Billing\V1\Invoices\InvoicesRequestBuilder;
 use Rixl\Sdk\Billing\V1\PaymentMethods\PaymentMethodsRequestBuilder;
 use Rixl\Sdk\Billing\V1\Plans\PlansRequestBuilder;
@@ -55,6 +56,13 @@ class V1RequestBuilder extends BaseRequestBuilder
     */
     public function contactSales(): ContactSalesRequestBuilder {
         return new ContactSalesRequestBuilder($this->pathParameters, $this->requestAdapter);
+    }
+    
+    /**
+     * The entitlements property
+    */
+    public function entitlements(): EntitlementsRequestBuilder {
+        return new EntitlementsRequestBuilder($this->pathParameters, $this->requestAdapter);
     }
     
     /**

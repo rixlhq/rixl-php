@@ -51,6 +51,11 @@ class ApiKey implements Parsable
     private ?array $policy_ids = null;
     
     /**
+     * @var DateTime|null $previous_secret_expires_at When the previous secret stops working. Unset unless a staged rotation overlap is active.
+    */
+    private ?DateTime $previous_secret_expires_at = null;
+    
+    /**
      * @var string|null $project_id The project_id property
     */
     private ?string $project_id = null;
@@ -64,6 +69,16 @@ class ApiKey implements Parsable
      * @var string|null $secret The secret property
     */
     private ?string $secret = null;
+    
+    /**
+     * @var DateTime|null $secret_rotated_at When the current secret was issued by a rotation. Unset if the key was never rotated.
+    */
+    private ?DateTime $secret_rotated_at = null;
+    
+    /**
+     * @var SecretState|null $secret_state Whether only the current secret is valid, or the previous secret is also valid until previous_secret_expires_at.
+    */
+    private ?SecretState $secret_state = null;
     
     /**
      * Creates a new instance of the appropriate class based on discriminator value
@@ -119,9 +134,12 @@ class ApiKey implements Parsable
                 /** @var array<string>|null $val */
                 $this->setPolicyIds($val);
             },
+            'previous_secret_expires_at' => fn(ParseNode $n) => $o->setPreviousSecretExpiresAt($n->getDateTimeValue()),
             'project_id' => fn(ParseNode $n) => $o->setProjectId($n->getStringValue()),
             'project_name' => fn(ParseNode $n) => $o->setProjectName($n->getStringValue()),
             'secret' => fn(ParseNode $n) => $o->setSecret($n->getStringValue()),
+            'secret_rotated_at' => fn(ParseNode $n) => $o->setSecretRotatedAt($n->getDateTimeValue()),
+            'secret_state' => fn(ParseNode $n) => $o->setSecretState($n->getEnumValue(SecretState::class)),
         ];
     }
 
@@ -174,6 +192,14 @@ class ApiKey implements Parsable
     }
 
     /**
+     * Gets the previous_secret_expires_at property value. When the previous secret stops working. Unset unless a staged rotation overlap is active.
+     * @return DateTime|null
+    */
+    public function getPreviousSecretExpiresAt(): ?DateTime {
+        return $this->previous_secret_expires_at;
+    }
+
+    /**
      * Gets the project_id property value. The project_id property
      * @return string|null
     */
@@ -198,6 +224,22 @@ class ApiKey implements Parsable
     }
 
     /**
+     * Gets the secret_rotated_at property value. When the current secret was issued by a rotation. Unset if the key was never rotated.
+     * @return DateTime|null
+    */
+    public function getSecretRotatedAt(): ?DateTime {
+        return $this->secret_rotated_at;
+    }
+
+    /**
+     * Gets the secret_state property value. Whether only the current secret is valid, or the previous secret is also valid until previous_secret_expires_at.
+     * @return SecretState|null
+    */
+    public function getSecretState(): ?SecretState {
+        return $this->secret_state;
+    }
+
+    /**
      * Serializes information the current object
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
@@ -210,9 +252,12 @@ class ApiKey implements Parsable
         $writer->writeStringValue('org_id', $this->getOrgId());
         $writer->writeCollectionOfPrimitiveValues('permissions', $this->getPermissions());
         $writer->writeCollectionOfPrimitiveValues('policy_ids', $this->getPolicyIds());
+        $writer->writeDateTimeValue('previous_secret_expires_at', $this->getPreviousSecretExpiresAt());
         $writer->writeStringValue('project_id', $this->getProjectId());
         $writer->writeStringValue('project_name', $this->getProjectName());
         $writer->writeStringValue('secret', $this->getSecret());
+        $writer->writeDateTimeValue('secret_rotated_at', $this->getSecretRotatedAt());
+        $writer->writeEnumValue('secret_state', $this->getSecretState());
     }
 
     /**
@@ -280,6 +325,14 @@ class ApiKey implements Parsable
     }
 
     /**
+     * Sets the previous_secret_expires_at property value. When the previous secret stops working. Unset unless a staged rotation overlap is active.
+     * @param DateTime|null $value Value to set for the previous_secret_expires_at property.
+    */
+    public function setPreviousSecretExpiresAt(?DateTime $value): void {
+        $this->previous_secret_expires_at = $value;
+    }
+
+    /**
      * Sets the project_id property value. The project_id property
      * @param string|null $value Value to set for the project_id property.
     */
@@ -301,6 +354,22 @@ class ApiKey implements Parsable
     */
     public function setSecret(?string $value): void {
         $this->secret = $value;
+    }
+
+    /**
+     * Sets the secret_rotated_at property value. When the current secret was issued by a rotation. Unset if the key was never rotated.
+     * @param DateTime|null $value Value to set for the secret_rotated_at property.
+    */
+    public function setSecretRotatedAt(?DateTime $value): void {
+        $this->secret_rotated_at = $value;
+    }
+
+    /**
+     * Sets the secret_state property value. Whether only the current secret is valid, or the previous secret is also valid until previous_secret_expires_at.
+     * @param SecretState|null $value Value to set for the secret_state property.
+    */
+    public function setSecretState(?SecretState $value): void {
+        $this->secret_state = $value;
     }
 
 }

@@ -8,8 +8,10 @@ use Microsoft\Kiota\Abstractions\BaseRequestBuilder;
 use Microsoft\Kiota\Abstractions\HttpMethod;
 use Microsoft\Kiota\Abstractions\RequestAdapter;
 use Microsoft\Kiota\Abstractions\RequestInformation;
+use Rixl\Sdk\Media\V1\Projects\Item\Videos\Item\Subtitles\Generate\GenerateRequestBuilder;
 use Rixl\Sdk\Media\V1\Projects\Item\Videos\Item\Subtitles\Item\WithSubtitle_ItemRequestBuilder;
 use Rixl\Sdk\Media\V1\Projects\Item\Videos\Item\Subtitles\Language\LanguageRequestBuilder;
+use Rixl\Sdk\Media\V1\Projects\Item\Videos\Item\Subtitles\Translate\TranslateRequestBuilder;
 use Rixl\Sdk\Media\V1\Projects\Item\Videos\Item\Subtitles\Upload\UploadRequestBuilder;
 use Rixl\Sdk\Models\Error;
 use Rixl\Sdk\Models\Google\Protobuf\EscapedEmpty;
@@ -20,10 +22,24 @@ use Rixl\Sdk\Models\Google\Protobuf\EscapedEmpty;
 class SubtitlesRequestBuilder extends BaseRequestBuilder 
 {
     /**
+     * The generate property
+    */
+    public function generate(): GenerateRequestBuilder {
+        return new GenerateRequestBuilder($this->pathParameters, $this->requestAdapter);
+    }
+    
+    /**
      * The language property
     */
     public function language(): LanguageRequestBuilder {
         return new LanguageRequestBuilder($this->pathParameters, $this->requestAdapter);
+    }
+    
+    /**
+     * The translate property
+    */
+    public function translate(): TranslateRequestBuilder {
+        return new TranslateRequestBuilder($this->pathParameters, $this->requestAdapter);
     }
     
     /**

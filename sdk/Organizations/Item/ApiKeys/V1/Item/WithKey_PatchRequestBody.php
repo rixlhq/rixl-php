@@ -31,6 +31,11 @@ class WithKey_PatchRequestBody implements Parsable
     private ?bool $replace_policies = null;
     
     /**
+     * @var bool|null $retire_previous_secret Stop accepting the previous secret now instead of at its overlap deadline. No-op when no overlap is active.
+    */
+    private ?bool $retire_previous_secret = null;
+    
+    /**
      * Creates a new instance of the appropriate class based on discriminator value
      * @param ParseNode $parseNode The parse node to use to read the discriminator value and create the object
      * @return WithKey_PatchRequestBody
@@ -65,6 +70,7 @@ class WithKey_PatchRequestBody implements Parsable
                 $this->setPolicyIds($val);
             },
             'replace_policies' => fn(ParseNode $n) => $o->setReplacePolicies($n->getBooleanValue()),
+            'retire_previous_secret' => fn(ParseNode $n) => $o->setRetirePreviousSecret($n->getBooleanValue()),
         ];
     }
 
@@ -93,6 +99,14 @@ class WithKey_PatchRequestBody implements Parsable
     }
 
     /**
+     * Gets the retire_previous_secret property value. Stop accepting the previous secret now instead of at its overlap deadline. No-op when no overlap is active.
+     * @return bool|null
+    */
+    public function getRetirePreviousSecret(): ?bool {
+        return $this->retire_previous_secret;
+    }
+
+    /**
      * Serializes information the current object
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
@@ -101,6 +115,7 @@ class WithKey_PatchRequestBody implements Parsable
         $writer->writeStringValue('name', $this->getName());
         $writer->writeCollectionOfPrimitiveValues('policy_ids', $this->getPolicyIds());
         $writer->writeBooleanValue('replace_policies', $this->getReplacePolicies());
+        $writer->writeBooleanValue('retire_previous_secret', $this->getRetirePreviousSecret());
     }
 
     /**
@@ -133,6 +148,14 @@ class WithKey_PatchRequestBody implements Parsable
     */
     public function setReplacePolicies(?bool $value): void {
         $this->replace_policies = $value;
+    }
+
+    /**
+     * Sets the retire_previous_secret property value. Stop accepting the previous secret now instead of at its overlap deadline. No-op when no overlap is active.
+     * @param bool|null $value Value to set for the retire_previous_secret property.
+    */
+    public function setRetirePreviousSecret(?bool $value): void {
+        $this->retire_previous_secret = $value;
     }
 
 }
