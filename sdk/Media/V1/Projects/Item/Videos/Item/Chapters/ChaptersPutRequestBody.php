@@ -15,6 +15,11 @@ class ChaptersPutRequestBody implements Parsable
     private ?array $chapters = null;
     
     /**
+     * @var string|null $expected_revision Revision the edit was based on. If the chapters have changed since, the request fails with ABORTED (HTTP 409) and the current chapters in the error details. Omit to apply the edit to the latest chapters.
+    */
+    private ?string $expected_revision = null;
+    
+    /**
      * Creates a new instance of the appropriate class based on discriminator value
      * @param ParseNode $parseNode The parse node to use to read the discriminator value and create the object
      * @return ChaptersPutRequestBody
@@ -32,6 +37,14 @@ class ChaptersPutRequestBody implements Parsable
     }
 
     /**
+     * Gets the expected_revision property value. Revision the edit was based on. If the chapters have changed since, the request fails with ABORTED (HTTP 409) and the current chapters in the error details. Omit to apply the edit to the latest chapters.
+     * @return string|null
+    */
+    public function getExpectedRevision(): ?string {
+        return $this->expected_revision;
+    }
+
+    /**
      * The deserialization information for the current model
      * @return array<string, callable(ParseNode): void>
     */
@@ -39,6 +52,7 @@ class ChaptersPutRequestBody implements Parsable
         $o = $this;
         return  [
             'chapters' => fn(ParseNode $n) => $o->setChapters($n->getCollectionOfObjectValues([Chapter::class, 'createFromDiscriminatorValue'])),
+            'expected_revision' => fn(ParseNode $n) => $o->setExpectedRevision($n->getStringValue()),
         ];
     }
 
@@ -48,6 +62,7 @@ class ChaptersPutRequestBody implements Parsable
     */
     public function serialize(SerializationWriter $writer): void {
         $writer->writeCollectionOfObjectValues('chapters', $this->getChapters());
+        $writer->writeStringValue('expected_revision', $this->getExpectedRevision());
     }
 
     /**
@@ -56,6 +71,14 @@ class ChaptersPutRequestBody implements Parsable
     */
     public function setChapters(?array $value): void {
         $this->chapters = $value;
+    }
+
+    /**
+     * Sets the expected_revision property value. Revision the edit was based on. If the chapters have changed since, the request fails with ABORTED (HTTP 409) and the current chapters in the error details. Omit to apply the edit to the latest chapters.
+     * @param string|null $value Value to set for the expected_revision property.
+    */
+    public function setExpectedRevision(?string $value): void {
+        $this->expected_revision = $value;
     }
 
 }

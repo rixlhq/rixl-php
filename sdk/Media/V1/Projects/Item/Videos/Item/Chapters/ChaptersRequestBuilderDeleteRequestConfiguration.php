@@ -30,10 +30,11 @@ class ChaptersRequestBuilderDeleteRequestConfiguration extends BaseRequestConfig
      * Instantiates a new ChaptersRequestBuilderDeleteQueryParameters.
      * @param float|null $chaptersStart_time_sec 
      * @param string|null $chaptersTitle 
+     * @param string|null $expected_revision Revision the edit was based on. If the chapters have changed since, the request fails with ABORTED (HTTP 409) and the current chapters in the error details. Omit to apply the edit to the latest chapters.
      * @return ChaptersRequestBuilderDeleteQueryParameters
     */
-    public static function createQueryParameters(?float $chaptersStart_time_sec = null, ?string $chaptersTitle = null): ChaptersRequestBuilderDeleteQueryParameters {
-        return new ChaptersRequestBuilderDeleteQueryParameters($chaptersStart_time_sec, $chaptersTitle);
+    public static function createQueryParameters(?float $chaptersStart_time_sec = null, ?string $chaptersTitle = null, ?string $expected_revision = null): ChaptersRequestBuilderDeleteQueryParameters {
+        return new ChaptersRequestBuilderDeleteQueryParameters($chaptersStart_time_sec, $chaptersTitle, $expected_revision);
     }
 
 }

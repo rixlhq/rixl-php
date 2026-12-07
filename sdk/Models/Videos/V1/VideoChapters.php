@@ -14,6 +14,11 @@ class VideoChapters implements Parsable
     private ?array $chapters = null;
     
     /**
+     * @var string|null $revision Revision of the chapter list. Send it back as expected_revision on the next edit to reject the edit if someone else changed the chapters first.
+    */
+    private ?string $revision = null;
+    
+    /**
      * @var string|null $video_id The video_id property
     */
     private ?string $video_id = null;
@@ -43,8 +48,17 @@ class VideoChapters implements Parsable
         $o = $this;
         return  [
             'chapters' => fn(ParseNode $n) => $o->setChapters($n->getCollectionOfObjectValues([Chapter::class, 'createFromDiscriminatorValue'])),
+            'revision' => fn(ParseNode $n) => $o->setRevision($n->getStringValue()),
             'video_id' => fn(ParseNode $n) => $o->setVideoId($n->getStringValue()),
         ];
+    }
+
+    /**
+     * Gets the revision property value. Revision of the chapter list. Send it back as expected_revision on the next edit to reject the edit if someone else changed the chapters first.
+     * @return string|null
+    */
+    public function getRevision(): ?string {
+        return $this->revision;
     }
 
     /**
@@ -61,6 +75,7 @@ class VideoChapters implements Parsable
     */
     public function serialize(SerializationWriter $writer): void {
         $writer->writeCollectionOfObjectValues('chapters', $this->getChapters());
+        $writer->writeStringValue('revision', $this->getRevision());
         $writer->writeStringValue('video_id', $this->getVideoId());
     }
 
@@ -70,6 +85,14 @@ class VideoChapters implements Parsable
     */
     public function setChapters(?array $value): void {
         $this->chapters = $value;
+    }
+
+    /**
+     * Sets the revision property value. Revision of the chapter list. Send it back as expected_revision on the next edit to reject the edit if someone else changed the chapters first.
+     * @param string|null $value Value to set for the revision property.
+    */
+    public function setRevision(?string $value): void {
+        $this->revision = $value;
     }
 
     /**
