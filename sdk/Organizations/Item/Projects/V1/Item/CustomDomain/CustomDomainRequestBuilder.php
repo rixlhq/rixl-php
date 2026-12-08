@@ -10,12 +10,20 @@ use Microsoft\Kiota\Abstractions\RequestAdapter;
 use Microsoft\Kiota\Abstractions\RequestInformation;
 use Rixl\Sdk\Models\Error;
 use Rixl\Sdk\Models\Project\V1\Project;
+use Rixl\Sdk\Organizations\Item\Projects\V1\Item\CustomDomain\Verify\VerifyRequestBuilder;
 
 /**
  * Builds and executes requests for operations under /organizations/{org_id}/projects/v1/{project_id}/custom-domain
 */
 class CustomDomainRequestBuilder extends BaseRequestBuilder 
 {
+    /**
+     * The verify property
+    */
+    public function verify(): VerifyRequestBuilder {
+        return new VerifyRequestBuilder($this->pathParameters, $this->requestAdapter);
+    }
+    
     /**
      * Instantiates a new CustomDomainRequestBuilder and sets the default values.
      * @param array<string, mixed>|string $pathParametersOrRawUrl Path parameters for the request or a String representing the raw URL.

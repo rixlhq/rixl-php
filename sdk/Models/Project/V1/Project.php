@@ -22,6 +22,11 @@ class Project implements Parsable
     private ?string $custom_domain = null;
     
     /**
+     * @var CustomDomainStatus|null $custom_domain_status Ownership and activation state of custom_domain; unset when no domain is configured.
+    */
+    private ?CustomDomainStatus $custom_domain_status = null;
+    
+    /**
      * @var string|null $id The id property
     */
     private ?string $id = null;
@@ -77,6 +82,14 @@ class Project implements Parsable
     }
 
     /**
+     * Gets the custom_domain_status property value. Ownership and activation state of custom_domain; unset when no domain is configured.
+     * @return CustomDomainStatus|null
+    */
+    public function getCustomDomainStatus(): ?CustomDomainStatus {
+        return $this->custom_domain_status;
+    }
+
+    /**
      * The deserialization information for the current model
      * @return array<string, callable(ParseNode): void>
     */
@@ -85,6 +98,7 @@ class Project implements Parsable
         return  [
             'created_at' => fn(ParseNode $n) => $o->setCreatedAt($n->getDateTimeValue()),
             'custom_domain' => fn(ParseNode $n) => $o->setCustomDomain($n->getStringValue()),
+            'custom_domain_status' => fn(ParseNode $n) => $o->setCustomDomainStatus($n->getObjectValue([CustomDomainStatus::class, 'createFromDiscriminatorValue'])),
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
             'name' => fn(ParseNode $n) => $o->setName($n->getStringValue()),
             'org_id' => fn(ParseNode $n) => $o->setOrgId($n->getStringValue()),
@@ -156,6 +170,7 @@ class Project implements Parsable
     public function serialize(SerializationWriter $writer): void {
         $writer->writeDateTimeValue('created_at', $this->getCreatedAt());
         $writer->writeStringValue('custom_domain', $this->getCustomDomain());
+        $writer->writeObjectValue('custom_domain_status', $this->getCustomDomainStatus());
         $writer->writeStringValue('id', $this->getId());
         $writer->writeStringValue('name', $this->getName());
         $writer->writeStringValue('org_id', $this->getOrgId());
@@ -178,6 +193,14 @@ class Project implements Parsable
     */
     public function setCustomDomain(?string $value): void {
         $this->custom_domain = $value;
+    }
+
+    /**
+     * Sets the custom_domain_status property value. Ownership and activation state of custom_domain; unset when no domain is configured.
+     * @param CustomDomainStatus|null $value Value to set for the custom_domain_status property.
+    */
+    public function setCustomDomainStatus(?CustomDomainStatus $value): void {
+        $this->custom_domain_status = $value;
     }
 
     /**

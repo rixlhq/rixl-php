@@ -5,6 +5,7 @@ namespace Rixl\Sdk\Media\V1\Projects\Item;
 use Microsoft\Kiota\Abstractions\BaseRequestBuilder;
 use Microsoft\Kiota\Abstractions\RequestAdapter;
 use Rixl\Sdk\Media\V1\Projects\Item\Images\ImagesRequestBuilder;
+use Rixl\Sdk\Media\V1\Projects\Item\Uploads\UploadsRequestBuilder;
 use Rixl\Sdk\Media\V1\Projects\Item\Videos\VideosRequestBuilder;
 
 /**
@@ -17,6 +18,13 @@ class WithProject_ItemRequestBuilder extends BaseRequestBuilder
     */
     public function images(): ImagesRequestBuilder {
         return new ImagesRequestBuilder($this->pathParameters, $this->requestAdapter);
+    }
+    
+    /**
+     * The uploads property
+    */
+    public function uploads(): UploadsRequestBuilder {
+        return new UploadsRequestBuilder($this->pathParameters, $this->requestAdapter);
     }
     
     /**

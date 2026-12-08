@@ -22,12 +22,17 @@ class Video implements Parsable
     private ?string $codec = null;
     
     /**
+     * @var string|null $dash_url The dash_url property
+    */
+    private ?string $dash_url = null;
+    
+    /**
      * @var string|null $duration A signed duration in seconds, with up to nine fractional digits and an `s` suffix (for example, `3s` or `-0.001s`).
     */
     private ?string $duration = null;
     
     /**
-     * @var File|null $file The file property
+     * @var File|null $file file.url is the HLS master; dash_url is the DASH manifest over the same segments.
     */
     private ?File $file = null;
     
@@ -92,6 +97,14 @@ class Video implements Parsable
     }
 
     /**
+     * Gets the dash_url property value. The dash_url property
+     * @return string|null
+    */
+    public function getDashUrl(): ?string {
+        return $this->dash_url;
+    }
+
+    /**
      * Gets the duration property value. A signed duration in seconds, with up to nine fractional digits and an `s` suffix (for example, `3s` or `-0.001s`).
      * @return string|null
     */
@@ -108,6 +121,7 @@ class Video implements Parsable
         return  [
             'bitrate' => fn(ParseNode $n) => $o->setBitrate($n->getIntegerValue()),
             'codec' => fn(ParseNode $n) => $o->setCodec($n->getStringValue()),
+            'dash_url' => fn(ParseNode $n) => $o->setDashUrl($n->getStringValue()),
             'duration' => fn(ParseNode $n) => $o->setDuration($n->getStringValue()),
             'file' => fn(ParseNode $n) => $o->setFile($n->getObjectValue([File::class, 'createFromDiscriminatorValue'])),
             'framerate' => fn(ParseNode $n) => $o->setFramerate($n->getStringValue()),
@@ -121,7 +135,7 @@ class Video implements Parsable
     }
 
     /**
-     * Gets the file property value. The file property
+     * Gets the file property value. file.url is the HLS master; dash_url is the DASH manifest over the same segments.
      * @return File|null
     */
     public function getFile(): ?File {
@@ -191,6 +205,7 @@ class Video implements Parsable
     public function serialize(SerializationWriter $writer): void {
         $writer->writeIntegerValue('bitrate', $this->getBitrate());
         $writer->writeStringValue('codec', $this->getCodec());
+        $writer->writeStringValue('dash_url', $this->getDashUrl());
         $writer->writeStringValue('duration', $this->getDuration());
         $writer->writeObjectValue('file', $this->getFile());
         $writer->writeStringValue('framerate', $this->getFramerate());
@@ -219,6 +234,14 @@ class Video implements Parsable
     }
 
     /**
+     * Sets the dash_url property value. The dash_url property
+     * @param string|null $value Value to set for the dash_url property.
+    */
+    public function setDashUrl(?string $value): void {
+        $this->dash_url = $value;
+    }
+
+    /**
      * Sets the duration property value. A signed duration in seconds, with up to nine fractional digits and an `s` suffix (for example, `3s` or `-0.001s`).
      * @param string|null $value Value to set for the duration property.
     */
@@ -227,7 +250,7 @@ class Video implements Parsable
     }
 
     /**
-     * Sets the file property value. The file property
+     * Sets the file property value. file.url is the HLS master; dash_url is the DASH manifest over the same segments.
      * @param File|null $value Value to set for the file property.
     */
     public function setFile(?File $value): void {

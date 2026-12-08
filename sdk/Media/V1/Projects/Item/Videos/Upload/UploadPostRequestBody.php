@@ -20,6 +20,16 @@ class UploadPostRequestBody implements Parsable
     private ?string $org_id = null;
     
     /**
+     * @var string|null $poster_size Exact byte size of the poster image. When set, the poster upload URL only accepts a body of this length. Posters are limited to 50 MiB; larger values are rejected with INVALID_ARGUMENT.
+    */
+    private ?string $poster_size = null;
+    
+    /**
+     * @var string|null $size Exact byte size of the video. When set, the upload URL only accepts a body of this length. Videos are limited to 5,000,000,000 bytes; larger values are rejected with INVALID_ARGUMENT, and stored objects over the limit are deleted and the upload marked failed.
+    */
+    private ?string $size = null;
+    
+    /**
      * @var VideoQuality|null $video_quality The video_quality property
     */
     private ?VideoQuality $video_quality = null;
@@ -42,6 +52,8 @@ class UploadPostRequestBody implements Parsable
         return  [
             'name' => fn(ParseNode $n) => $o->setName($n->getStringValue()),
             'org_id' => fn(ParseNode $n) => $o->setOrgId($n->getStringValue()),
+            'poster_size' => fn(ParseNode $n) => $o->setPosterSize($n->getStringValue()),
+            'size' => fn(ParseNode $n) => $o->setSize($n->getStringValue()),
             'video_quality' => fn(ParseNode $n) => $o->setVideoQuality($n->getEnumValue(VideoQuality::class)),
         ];
     }
@@ -63,6 +75,22 @@ class UploadPostRequestBody implements Parsable
     }
 
     /**
+     * Gets the poster_size property value. Exact byte size of the poster image. When set, the poster upload URL only accepts a body of this length. Posters are limited to 50 MiB; larger values are rejected with INVALID_ARGUMENT.
+     * @return string|null
+    */
+    public function getPosterSize(): ?string {
+        return $this->poster_size;
+    }
+
+    /**
+     * Gets the size property value. Exact byte size of the video. When set, the upload URL only accepts a body of this length. Videos are limited to 5,000,000,000 bytes; larger values are rejected with INVALID_ARGUMENT, and stored objects over the limit are deleted and the upload marked failed.
+     * @return string|null
+    */
+    public function getSize(): ?string {
+        return $this->size;
+    }
+
+    /**
      * Gets the video_quality property value. The video_quality property
      * @return VideoQuality|null
     */
@@ -77,6 +105,8 @@ class UploadPostRequestBody implements Parsable
     public function serialize(SerializationWriter $writer): void {
         $writer->writeStringValue('name', $this->getName());
         $writer->writeStringValue('org_id', $this->getOrgId());
+        $writer->writeStringValue('poster_size', $this->getPosterSize());
+        $writer->writeStringValue('size', $this->getSize());
         $writer->writeEnumValue('video_quality', $this->getVideoQuality());
     }
 
@@ -94,6 +124,22 @@ class UploadPostRequestBody implements Parsable
     */
     public function setOrgId(?string $value): void {
         $this->org_id = $value;
+    }
+
+    /**
+     * Sets the poster_size property value. Exact byte size of the poster image. When set, the poster upload URL only accepts a body of this length. Posters are limited to 50 MiB; larger values are rejected with INVALID_ARGUMENT.
+     * @param string|null $value Value to set for the poster_size property.
+    */
+    public function setPosterSize(?string $value): void {
+        $this->poster_size = $value;
+    }
+
+    /**
+     * Sets the size property value. Exact byte size of the video. When set, the upload URL only accepts a body of this length. Videos are limited to 5,000,000,000 bytes; larger values are rejected with INVALID_ARGUMENT, and stored objects over the limit are deleted and the upload marked failed.
+     * @param string|null $value Value to set for the size property.
+    */
+    public function setSize(?string $value): void {
+        $this->size = $value;
     }
 
     /**

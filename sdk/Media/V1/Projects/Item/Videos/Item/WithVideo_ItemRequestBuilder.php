@@ -10,6 +10,7 @@ use Microsoft\Kiota\Abstractions\RequestAdapter;
 use Microsoft\Kiota\Abstractions\RequestInformation;
 use Rixl\Sdk\Media\V1\Projects\Item\Videos\Item\AudioTracks\AudioTracksRequestBuilder;
 use Rixl\Sdk\Media\V1\Projects\Item\Videos\Item\Chapters\ChaptersRequestBuilder;
+use Rixl\Sdk\Media\V1\Projects\Item\Videos\Item\Poster\PosterRequestBuilder;
 use Rixl\Sdk\Media\V1\Projects\Item\Videos\Item\Subtitles\SubtitlesRequestBuilder;
 use Rixl\Sdk\Media\V1\Projects\Item\Videos\Item\Upload\UploadRequestBuilder;
 use Rixl\Sdk\Media\V1\Projects\Item\Videos\Item\Visibility\VisibilityRequestBuilder;
@@ -33,6 +34,13 @@ class WithVideo_ItemRequestBuilder extends BaseRequestBuilder
     */
     public function chapters(): ChaptersRequestBuilder {
         return new ChaptersRequestBuilder($this->pathParameters, $this->requestAdapter);
+    }
+    
+    /**
+     * The poster property
+    */
+    public function poster(): PosterRequestBuilder {
+        return new PosterRequestBuilder($this->pathParameters, $this->requestAdapter);
     }
     
     /**
