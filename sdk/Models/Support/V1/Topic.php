@@ -19,6 +19,11 @@ class Topic implements Parsable
     private ?string $description = null;
     
     /**
+     * @var bool|null $essential The essential property
+    */
+    private ?bool $essential = null;
+    
+    /**
      * @var string|null $id The id property
     */
     private ?string $id = null;
@@ -69,6 +74,14 @@ class Topic implements Parsable
     }
 
     /**
+     * Gets the essential property value. The essential property
+     * @return bool|null
+    */
+    public function getEssential(): ?bool {
+        return $this->essential;
+    }
+
+    /**
      * The deserialization information for the current model
      * @return array<string, callable(ParseNode): void>
     */
@@ -77,6 +90,7 @@ class Topic implements Parsable
         return  [
             'category_id' => fn(ParseNode $n) => $o->setCategoryId($n->getStringValue()),
             'description' => fn(ParseNode $n) => $o->setDescription($n->getStringValue()),
+            'essential' => fn(ParseNode $n) => $o->setEssential($n->getBooleanValue()),
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
             'name' => fn(ParseNode $n) => $o->setName($n->getStringValue()),
             'resolution_url' => fn(ParseNode $n) => $o->setResolutionUrl($n->getStringValue()),
@@ -132,6 +146,7 @@ class Topic implements Parsable
     public function serialize(SerializationWriter $writer): void {
         $writer->writeStringValue('category_id', $this->getCategoryId());
         $writer->writeStringValue('description', $this->getDescription());
+        $writer->writeBooleanValue('essential', $this->getEssential());
         $writer->writeStringValue('id', $this->getId());
         $writer->writeStringValue('name', $this->getName());
         $writer->writeStringValue('resolution_url', $this->getResolutionUrl());
@@ -153,6 +168,14 @@ class Topic implements Parsable
     */
     public function setDescription(?string $value): void {
         $this->description = $value;
+    }
+
+    /**
+     * Sets the essential property value. The essential property
+     * @param bool|null $value Value to set for the essential property.
+    */
+    public function setEssential(?bool $value): void {
+        $this->essential = $value;
     }
 
     /**
