@@ -17,6 +17,7 @@ use Rixl\Sdk\Billing\V1\SetupIntent\SetupIntentRequestBuilder;
 use Rixl\Sdk\Billing\V1\StorageUsage\StorageUsageRequestBuilder;
 use Rixl\Sdk\Billing\V1\Subscription\SubscriptionRequestBuilder;
 use Rixl\Sdk\Billing\V1\Tax\TaxRequestBuilder;
+use Rixl\Sdk\Billing\V1\UsageStatus\UsageStatusRequestBuilder;
 
 /**
  * Builds and executes requests for operations under /billing/v1
@@ -112,6 +113,13 @@ class V1RequestBuilder extends BaseRequestBuilder
     */
     public function tax(): TaxRequestBuilder {
         return new TaxRequestBuilder($this->pathParameters, $this->requestAdapter);
+    }
+    
+    /**
+     * The usageStatus property
+    */
+    public function usageStatus(): UsageStatusRequestBuilder {
+        return new UsageStatusRequestBuilder($this->pathParameters, $this->requestAdapter);
     }
     
     /**

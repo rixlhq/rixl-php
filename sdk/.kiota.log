@@ -69,6 +69,8 @@ Warning: KiotaBuilder OpenAPI warning: #/components/schemas/billing.v1.TaxCalcul
 Warning: KiotaBuilder OpenAPI warning: #/components/schemas/billing.v1.TaxCalculationResponse/properties/tax_amount_exclusive - The format int64 is not supported by Kiota for the type String and will be ignored.
 Warning: KiotaBuilder OpenAPI warning: #/components/schemas/billing.v1.TaxCalculationResponse/properties/tax_amount_inclusive - The format int64 is not supported by Kiota for the type String and will be ignored.
 Warning: KiotaBuilder OpenAPI warning: #/components/schemas/billing.v1.TaxLineItem/properties/amount - The format int64 is not supported by Kiota for the type String and will be ignored.
+Warning: KiotaBuilder OpenAPI warning: #/components/schemas/billing.v1.UsageMetric/properties/used - The format int64 is not supported by Kiota for the type String and will be ignored.
+Warning: KiotaBuilder OpenAPI warning: #/components/schemas/billing.v1.UsageMetric/properties/limit - The format int64 is not supported by Kiota for the type String and will be ignored.
 Warning: KiotaBuilder OpenAPI warning: #/components/schemas/clientauth.v1.ListClientCredentialsResponse/properties/total - The format int64 is not supported by Kiota for the type String and will be ignored.
 Warning: KiotaBuilder OpenAPI warning: #/components/schemas/clientauth.v1.MintClientTokenResponse/properties/expires_in - The format int64 is not supported by Kiota for the type String and will be ignored.
 Warning: KiotaBuilder OpenAPI warning: #/components/schemas/common.v1.File/properties/size - The format int64 is not supported by Kiota for the type String and will be ignored.
