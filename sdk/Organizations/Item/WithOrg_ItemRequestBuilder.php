@@ -4,6 +4,7 @@ namespace Rixl\Sdk\Organizations\Item;
 
 use Microsoft\Kiota\Abstractions\BaseRequestBuilder;
 use Microsoft\Kiota\Abstractions\RequestAdapter;
+use Rixl\Sdk\Organizations\Item\Activity\ActivityRequestBuilder;
 use Rixl\Sdk\Organizations\Item\ApiKeys\ApiKeysRequestBuilder;
 use Rixl\Sdk\Organizations\Item\Projects\ProjectsRequestBuilder;
 
@@ -12,6 +13,13 @@ use Rixl\Sdk\Organizations\Item\Projects\ProjectsRequestBuilder;
 */
 class WithOrg_ItemRequestBuilder extends BaseRequestBuilder 
 {
+    /**
+     * The activity property
+    */
+    public function activity(): ActivityRequestBuilder {
+        return new ActivityRequestBuilder($this->pathParameters, $this->requestAdapter);
+    }
+    
     /**
      * The apiKeys property
     */
