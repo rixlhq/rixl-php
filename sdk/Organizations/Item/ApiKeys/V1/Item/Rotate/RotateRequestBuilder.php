@@ -32,7 +32,7 @@ class RotateRequestBuilder extends BaseRequestBuilder
 
     /**
      * RotateApiKey
-     * @param RotatePostRequestBody $body An empty body replaces the secret immediately and every earlier secret stops working. overlap_seconds stages the rotation instead: the current secret keeps working until the deadline, and staging again while an overlap is active fails. replace_pending reissues the new secret during an active overlap without moving or extending the previous secret's deadline.rotate_api_key.single_mode // overlap_seconds and replace_pending are mutually exclusive
+     * @param RotatePostRequestBody $body An empty body replaces the secret immediately and every earlier secret stops working. overlap_seconds stages the rotation instead: the current secret keeps working until the deadline, and staging again while an overlap is active fails. replace_pending reissues the new secret during an active overlap without moving or extending the previous secret's deadline.overlap_seconds and replace_pending are mutually exclusive
      * @param RotateRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<RotateApiKeyResponse|null>
      * @throws Exception
@@ -47,7 +47,7 @@ class RotateRequestBuilder extends BaseRequestBuilder
 
     /**
      * RotateApiKey
-     * @param RotatePostRequestBody $body An empty body replaces the secret immediately and every earlier secret stops working. overlap_seconds stages the rotation instead: the current secret keeps working until the deadline, and staging again while an overlap is active fails. replace_pending reissues the new secret during an active overlap without moving or extending the previous secret's deadline.rotate_api_key.single_mode // overlap_seconds and replace_pending are mutually exclusive
+     * @param RotatePostRequestBody $body An empty body replaces the secret immediately and every earlier secret stops working. overlap_seconds stages the rotation instead: the current secret keeps working until the deadline, and staging again while an overlap is active fails. replace_pending reissues the new secret during an active overlap without moving or extending the previous secret's deadline.overlap_seconds and replace_pending are mutually exclusive
      * @param RotateRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation
     */
