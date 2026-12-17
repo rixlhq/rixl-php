@@ -28,6 +28,11 @@ class AnalyticsEvent implements Parsable
     private ?ErrorEvent $error = null;
     
     /**
+     * @var string|null $event_id Client-generated UUID that identifies this event across retries. Generate it once when the event is created and reuse it on every attempt. Must be unique within a batch.
+    */
+    private ?string $event_id = null;
+    
+    /**
      * @var InteractionEvent|null $interaction The interaction property
     */
     private ?InteractionEvent $interaction = null;
@@ -76,6 +81,14 @@ class AnalyticsEvent implements Parsable
     }
 
     /**
+     * Gets the event_id property value. Client-generated UUID that identifies this event across retries. Generate it once when the event is created and reuse it on every attempt. Must be unique within a batch.
+     * @return string|null
+    */
+    public function getEventId(): ?string {
+        return $this->event_id;
+    }
+
+    /**
      * The deserialization information for the current model
      * @return array<string, callable(ParseNode): void>
     */
@@ -85,6 +98,7 @@ class AnalyticsEvent implements Parsable
             'content_view' => fn(ParseNode $n) => $o->setContentView($n->getObjectValue([ContentViewEvent::class, 'createFromDiscriminatorValue'])),
             'engagement' => fn(ParseNode $n) => $o->setEngagement($n->getObjectValue([EngagementEvent::class, 'createFromDiscriminatorValue'])),
             'error' => fn(ParseNode $n) => $o->setError($n->getObjectValue([ErrorEvent::class, 'createFromDiscriminatorValue'])),
+            'event_id' => fn(ParseNode $n) => $o->setEventId($n->getStringValue()),
             'interaction' => fn(ParseNode $n) => $o->setInteraction($n->getObjectValue([InteractionEvent::class, 'createFromDiscriminatorValue'])),
             'session_start' => fn(ParseNode $n) => $o->setSessionStart($n->getObjectValue([SessionStartEvent::class, 'createFromDiscriminatorValue'])),
             'timestamp' => fn(ParseNode $n) => $o->setTimestamp($n->getDateTimeValue()),
@@ -123,6 +137,7 @@ class AnalyticsEvent implements Parsable
         $writer->writeObjectValue('content_view', $this->getContentView());
         $writer->writeObjectValue('engagement', $this->getEngagement());
         $writer->writeObjectValue('error', $this->getError());
+        $writer->writeStringValue('event_id', $this->getEventId());
         $writer->writeObjectValue('interaction', $this->getInteraction());
         $writer->writeObjectValue('session_start', $this->getSessionStart());
         $writer->writeDateTimeValue('timestamp', $this->getTimestamp());
@@ -150,6 +165,14 @@ class AnalyticsEvent implements Parsable
     */
     public function setError(?ErrorEvent $value): void {
         $this->error = $value;
+    }
+
+    /**
+     * Sets the event_id property value. Client-generated UUID that identifies this event across retries. Generate it once when the event is created and reuse it on every attempt. Must be unique within a batch.
+     * @param string|null $value Value to set for the event_id property.
+    */
+    public function setEventId(?string $value): void {
+        $this->event_id = $value;
     }
 
     /**
