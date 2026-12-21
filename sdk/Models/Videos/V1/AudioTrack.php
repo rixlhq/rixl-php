@@ -29,6 +29,11 @@ class AudioTrack implements Parsable
     private ?string $language_code = null;
     
     /**
+     * @var bool|null $original The video's own audio, which cannot be deleted.
+    */
+    private ?bool $original = null;
+    
+    /**
      * @var string|null $video_id The video_id property
     */
     private ?string $video_id = null;
@@ -61,6 +66,7 @@ class AudioTrack implements Parsable
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
             'label' => fn(ParseNode $n) => $o->setLabel($n->getStringValue()),
             'language_code' => fn(ParseNode $n) => $o->setLanguageCode($n->getStringValue()),
+            'original' => fn(ParseNode $n) => $o->setOriginal($n->getBooleanValue()),
             'video_id' => fn(ParseNode $n) => $o->setVideoId($n->getStringValue()),
         ];
     }
@@ -90,6 +96,14 @@ class AudioTrack implements Parsable
     }
 
     /**
+     * Gets the original property value. The video's own audio, which cannot be deleted.
+     * @return bool|null
+    */
+    public function getOriginal(): ?bool {
+        return $this->original;
+    }
+
+    /**
      * Gets the video_id property value. The video_id property
      * @return string|null
     */
@@ -106,6 +120,7 @@ class AudioTrack implements Parsable
         $writer->writeStringValue('id', $this->getId());
         $writer->writeStringValue('label', $this->getLabel());
         $writer->writeStringValue('language_code', $this->getLanguageCode());
+        $writer->writeBooleanValue('original', $this->getOriginal());
         $writer->writeStringValue('video_id', $this->getVideoId());
     }
 
@@ -139,6 +154,14 @@ class AudioTrack implements Parsable
     */
     public function setLanguageCode(?string $value): void {
         $this->language_code = $value;
+    }
+
+    /**
+     * Sets the original property value. The video's own audio, which cannot be deleted.
+     * @param bool|null $value Value to set for the original property.
+    */
+    public function setOriginal(?bool $value): void {
+        $this->original = $value;
     }
 
     /**
