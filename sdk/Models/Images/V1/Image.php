@@ -16,6 +16,11 @@ class Image implements Parsable
     private ?bool $attached_to_video = null;
     
     /**
+     * @var ImageDelivery|null $delivery Responsive candidates, empty until the image is ready.
+    */
+    private ?ImageDelivery $delivery = null;
+    
+    /**
      * @var File|null $file The file property
     */
     private ?File $file = null;
@@ -63,6 +68,14 @@ class Image implements Parsable
     }
 
     /**
+     * Gets the delivery property value. Responsive candidates, empty until the image is ready.
+     * @return ImageDelivery|null
+    */
+    public function getDelivery(): ?ImageDelivery {
+        return $this->delivery;
+    }
+
+    /**
      * The deserialization information for the current model
      * @return array<string, callable(ParseNode): void>
     */
@@ -70,6 +83,7 @@ class Image implements Parsable
         $o = $this;
         return  [
             'attached_to_video' => fn(ParseNode $n) => $o->setAttachedToVideo($n->getBooleanValue()),
+            'delivery' => fn(ParseNode $n) => $o->setDelivery($n->getObjectValue([ImageDelivery::class, 'createFromDiscriminatorValue'])),
             'file' => fn(ParseNode $n) => $o->setFile($n->getObjectValue([File::class, 'createFromDiscriminatorValue'])),
             'height' => fn(ParseNode $n) => $o->setHeight($n->getIntegerValue()),
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
@@ -133,6 +147,7 @@ class Image implements Parsable
     */
     public function serialize(SerializationWriter $writer): void {
         $writer->writeBooleanValue('attached_to_video', $this->getAttachedToVideo());
+        $writer->writeObjectValue('delivery', $this->getDelivery());
         $writer->writeObjectValue('file', $this->getFile());
         $writer->writeIntegerValue('height', $this->getHeight());
         $writer->writeStringValue('id', $this->getId());
@@ -147,6 +162,14 @@ class Image implements Parsable
     */
     public function setAttachedToVideo(?bool $value): void {
         $this->attached_to_video = $value;
+    }
+
+    /**
+     * Sets the delivery property value. Responsive candidates, empty until the image is ready.
+     * @param ImageDelivery|null $value Value to set for the delivery property.
+    */
+    public function setDelivery(?ImageDelivery $value): void {
+        $this->delivery = $value;
     }
 
     /**
