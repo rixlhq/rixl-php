@@ -57,6 +57,21 @@ class Video implements Parsable
     private ?string $id = null;
     
     /**
+     * @var string|null $output_codec width, height and codec describe the uploaded file; the output fields describe the best processed quality, set once it is ready.
+    */
+    private ?string $output_codec = null;
+    
+    /**
+     * @var int|null $output_height The output_height property
+    */
+    private ?int $output_height = null;
+    
+    /**
+     * @var int|null $output_width The output_width property
+    */
+    private ?int $output_width = null;
+    
+    /**
      * @var Image|null $poster The poster property
     */
     private ?Image $poster = null;
@@ -128,6 +143,9 @@ class Video implements Parsable
             'hdr' => fn(ParseNode $n) => $o->setHdr($n->getBooleanValue()),
             'height' => fn(ParseNode $n) => $o->setHeight($n->getIntegerValue()),
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
+            'output_codec' => fn(ParseNode $n) => $o->setOutputCodec($n->getStringValue()),
+            'output_height' => fn(ParseNode $n) => $o->setOutputHeight($n->getIntegerValue()),
+            'output_width' => fn(ParseNode $n) => $o->setOutputWidth($n->getIntegerValue()),
             'poster' => fn(ParseNode $n) => $o->setPoster($n->getObjectValue([Image::class, 'createFromDiscriminatorValue'])),
             'visibility' => fn(ParseNode $n) => $o->setVisibility($n->getEnumValue(Visibility::class)),
             'width' => fn(ParseNode $n) => $o->setWidth($n->getIntegerValue()),
@@ -175,6 +193,30 @@ class Video implements Parsable
     }
 
     /**
+     * Gets the output_codec property value. width, height and codec describe the uploaded file; the output fields describe the best processed quality, set once it is ready.
+     * @return string|null
+    */
+    public function getOutputCodec(): ?string {
+        return $this->output_codec;
+    }
+
+    /**
+     * Gets the output_height property value. The output_height property
+     * @return int|null
+    */
+    public function getOutputHeight(): ?int {
+        return $this->output_height;
+    }
+
+    /**
+     * Gets the output_width property value. The output_width property
+     * @return int|null
+    */
+    public function getOutputWidth(): ?int {
+        return $this->output_width;
+    }
+
+    /**
      * Gets the poster property value. The poster property
      * @return Image|null
     */
@@ -212,6 +254,9 @@ class Video implements Parsable
         $writer->writeBooleanValue('hdr', $this->getHdr());
         $writer->writeIntegerValue('height', $this->getHeight());
         $writer->writeStringValue('id', $this->getId());
+        $writer->writeStringValue('output_codec', $this->getOutputCodec());
+        $writer->writeIntegerValue('output_height', $this->getOutputHeight());
+        $writer->writeIntegerValue('output_width', $this->getOutputWidth());
         $writer->writeObjectValue('poster', $this->getPoster());
         $writer->writeEnumValue('visibility', $this->getVisibility());
         $writer->writeIntegerValue('width', $this->getWidth());
@@ -287,6 +332,30 @@ class Video implements Parsable
     */
     public function setId(?string $value): void {
         $this->id = $value;
+    }
+
+    /**
+     * Sets the output_codec property value. width, height and codec describe the uploaded file; the output fields describe the best processed quality, set once it is ready.
+     * @param string|null $value Value to set for the output_codec property.
+    */
+    public function setOutputCodec(?string $value): void {
+        $this->output_codec = $value;
+    }
+
+    /**
+     * Sets the output_height property value. The output_height property
+     * @param int|null $value Value to set for the output_height property.
+    */
+    public function setOutputHeight(?int $value): void {
+        $this->output_height = $value;
+    }
+
+    /**
+     * Sets the output_width property value. The output_width property
+     * @param int|null $value Value to set for the output_width property.
+    */
+    public function setOutputWidth(?int $value): void {
+        $this->output_width = $value;
     }
 
     /**
